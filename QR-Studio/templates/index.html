@@ -1,31 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
 
+<!DOCTYPE html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{project}}</title>
+    <title>{{project}} - QR Maker</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background: #f5f0e6;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #d5cbbb;
+        }
+
+        h1 {
+            color: #285943;
+        }
+
+        p {
+            color: #666;
+            font-size: 17px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin-top: 15px;
+            border: 1px solid #c9c0ae;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button, .download {
+            display: inline-block;
+            background: #285943;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            margin-top: 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            font-family: "Times New Roman", serif;
+        }
+
+        button:hover, .download:hover {
+            background: #183d2d;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f0e6;
+            border-radius: 10px;
+        }
+
+        img {
+            width: 200px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Welcome to {{project}}!</h1>
+    <div class="container">
 
-    <p>My first Flask-powered webpage.</p>
+        <h1>QR Code Maker</h1>
 
-    <form action="/generate" method="post">
-        <label for="data">Enter URL:</label>
-        <input type="url" id="data" name="data" required>
-        <br>
-        <button type="submit">Generate QR Code</button>
-    </form>
+        <p>Convert your website URL into a QR Code instantly!</p>
 
-    {% if qr_code %}
-    <h2>Your QR Code:</h2>
-    <img src="{{ url_for('static', filename=qr_code) }}"
-    alt="QR Code">
-    {% endif %}
+        <form action="/generate" method="post">
+
+            <input type="url" id="data" name="data"
+            placeholder="Enter your website URL..." required>
+
+            <br>
+
+            <button type="submit">Generate QR Code</button>
+
+        </form>
+
+        {% if qr_code %}
+        <div class="result">
+
+            <h2>Your QR Code</h2>
+
+            <img src="{{ url_for('static', filename=qr_code) }}"
+            alt="QR Code">
+
+            <br>
+
+            <a class="download"
+            href="{{ url_for('static', filename=qr_code) }}"
+            download="My_QR_Code.png">
+                Download QR Code
+            </a>
+
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Made with HTML, CSS & Flask
+        </div>
+
+    </div>
+
 </body>
-
 </html>
-
