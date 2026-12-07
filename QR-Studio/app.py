@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from qrcode import *
+import qrcode
 
 app = Flask(__name__)
 project = 'QR Studio'
@@ -7,7 +7,6 @@ project = 'QR Studio'
 @app.route('/')
 def home():
     return render_template('index.html', project='QR Studio')
-
 
 @app.route('/generate', methods=['POST'])
 def generate_qr():
@@ -22,10 +21,9 @@ def generate_qr():
 
     return render_template(
         'index.html',
-        qr_code='qr_codes/qr.png'
+        qr_code='qr_codes/qr.png',
+        project='QR Studio'
     )
-
 
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
-
