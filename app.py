@@ -21,11 +21,11 @@ def generate_qr():
     img = qr.make_image()
 
     os.makedirs('static/qr_codes', exist_ok=True)
-    img.save('static/qr_codes/qr.png')
+    img.save('static/qr_codes/QR_Gen.png')
 
     return render_template(
         'index.html',
-        qr_code='qr_codes/qr.png',
+        qr_code='qr_codes/QR_Gen.png',
         project='QR Studio'
     )
 
